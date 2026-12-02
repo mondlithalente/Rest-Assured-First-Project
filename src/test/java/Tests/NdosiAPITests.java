@@ -6,6 +6,8 @@ import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import static RequestBuilder.UserLoginRequest.getAdminToken;
+
 
 // This is the final part of the architecture where we now build and run our test (Like pressing send on Postman)
 public class NdosiAPITests {
@@ -31,7 +33,17 @@ public class NdosiAPITests {
         Response response = UserLoginRequest.AdminUserLogin();
 
         Assert.assertEquals(response.getStatusCode(), 200,"Status code must be 200, for a successful user login");
-        Assert.assertNotNull(UserLoginRequest.getAdminToken(),"The admin token must not be null");
-        Assert.assertEquals(response.jsonPath().getString("data.user.firstName"),"PlayTest","The admin's name must be PlayTest");
+        Assert.assertNotNull(getAdminToken(),"The admin token must not be null");
+
+    }
+
+    @Test(dependsOnMethods = "testAdminLogin")
+    public void testGetUserProfile(){
+
+        Response response = UserLoginRequest.getUserProfile();
+
+        Assert.assertNotNull(getAdminToken(),"The admin token must not be null");
+        Assert.assertEquals(response.getStatusCode(),200,"Status should be 200 to successfully retrieve the user profile");
+        Assert.assertEquals(response.jsonPath().getString("data.FirstName"),"PlayTest","The admin's name must be PlayTest");
     }
 }

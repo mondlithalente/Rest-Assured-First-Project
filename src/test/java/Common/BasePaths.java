@@ -8,5 +8,5 @@ public class BasePaths {
     public static String BaseURL ="https://www.ndosiautomation.co.za/APIDEV";
     public static String REGISTER_PATH = "/register";
     public static String LOGIN_PATH = "/login";
-    public static String GETUSER_PATH ="";
+    public static String GETUSER_PATH ="/profile";
 }
