@@ -5,13 +5,19 @@ import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class ApiTests {
+
+// This is the final part of the architecture where we now build and run our test (Like pressing send on Postman)
+public class NdosiAPITests {
 
     @Test
     public void testRegisterUserApi(){
 
+        // here were creating a response variable and assign it to the request we build, more like
+        // attaching the request instruction
         Response response = RegisterUserRequest.registerUser();
 
+
+        // Assessions are our actual tests
         Assert.assertEquals(response.getStatusCode(), 201, "Status code must be 201, for a successfully registered user.");
 
         Assert.assertNotNull(RegisterUserRequest.getRegisteredUserId(),"The user Id must not be null");

@@ -2,6 +2,8 @@ package Common;
 
 import com.github.javafaker.Faker;
 
+// In this class it's where I'll be setting test data and generating the fake and random test data to use for my APIs
+
 public class TestData {
 
     private static final Faker faker = new Faker();
@@ -18,8 +20,6 @@ public class TestData {
     }
 
     public static String generatePassword(){
-//        String password;
-//        String specialChar="!@#$%^&*()";
         return  faker.internet().password(8, 16, true, true);
     }
 
