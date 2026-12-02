@@ -39,6 +39,8 @@
             <scope>compile</scope>
         </dependency>
 
+
+        <!--This Dependency is Test Data (Fakes data or generate random data for us) -->
         <!-- Source: https://mvnrepository.com/artifact/com.googlecode.json-simple/json-simple -->
         <dependency>
             <groupId>com.googlecode.json-simple</groupId>
@@ -47,12 +49,20 @@
             <scope>compile</scope>
         </dependency>
 
+        <!-- The following ones helps with the compiler being able to read jSon-->
         <!-- Source: https://mvnrepository.com/artifact/com.google.code.gson/gson -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.15.0</version>
             <scope>compile</scope>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.googlecode.json-simple/json-simple -->
+        <dependency>
+            <groupId>com.googlecode.json-simple</groupId>
+            <artifactId>json-simple</artifactId>
+            <version>1.1.1</version>
         </dependency>
     </dependencies>
 
