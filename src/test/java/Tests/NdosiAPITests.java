@@ -1,6 +1,7 @@
 package Tests;
 
 import RequestBuilder.RegisterUserRequest;
+import RequestBuilder.UserLoginRequest;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -22,5 +23,15 @@ public class NdosiAPITests {
 
         Assert.assertNotNull(RegisterUserRequest.getRegisteredUserId(),"The user Id must not be null");
         System.out.println("This is the taken user id " + RegisterUserRequest.getRegisteredUserId());
+    }
+
+    @Test
+    public void testAdminLogin(){
+
+        Response response = UserLoginRequest.AdminUserLogin();
+
+        Assert.assertEquals(response.getStatusCode(), 200,"Status code must be 200, for a successful user login");
+        Assert.assertNotNull(UserLoginRequest.getAdminToken(),"The admin token must not be null");
+        Assert.assertEquals(response.jsonPath().getString("data.user.firstName"),"PlayTest","The admin's name must be PlayTest");
     }
 }
