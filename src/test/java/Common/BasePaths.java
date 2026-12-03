@@ -9,4 +9,5 @@ public class BasePaths {
     public static String REGISTER_PATH = "/register";
     public static String LOGIN_PATH = "/login";
     public static String GETUSER_PATH ="/profile";
+    public static String APPROVE_USER_PATH="/admin/users/{userId}/approve";
 }

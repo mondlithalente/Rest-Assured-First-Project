@@ -6,6 +6,7 @@ import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import static RequestBuilder.RegisterUserRequest.getRegisteredUserId;
 import static RequestBuilder.UserLoginRequest.getAdminToken;
 
 
@@ -23,11 +24,11 @@ public class NdosiAPITests {
         // Assessions are our actual tests
         Assert.assertEquals(response.getStatusCode(), 201, "Status code must be 201, for a successfully registered user.");
 
-        Assert.assertNotNull(RegisterUserRequest.getRegisteredUserId(),"The user Id must not be null");
-        System.out.println("This is the taken user id " + RegisterUserRequest.getRegisteredUserId());
+        Assert.assertNotNull(getRegisteredUserId(),"The user Id must not be null");
+        System.out.println("This is the taken user id " + getRegisteredUserId());
     }
 
-    @Test
+    @Test(priority = 1)
     public void testAdminLogin(){
 
         Response response = UserLoginRequest.AdminUserLogin();
@@ -37,7 +38,17 @@ public class NdosiAPITests {
 
     }
 
-    @Test(dependsOnMethods = "testAdminLogin")
+    @Test(priority = 2)
+    public void testAdminApproveUser(){
+
+        String userId = getRegisteredUserId();
+
+        Response response = UserLoginRequest.approveUser(userId);
+
+        Assert.assertEquals(response.getStatusCode(),200,"status code must be 200 for successful user approval ");
+    }
+
+    @Test(priority = 3)
     public void testGetUserProfile(){
 
         Response response = UserLoginRequest.getUserProfile();
