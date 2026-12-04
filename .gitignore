@@ -22,6 +22,9 @@ target/
 .springBeans
 .sts4-cache
 
+###Allure Test Reports###
+allure-results/
+
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
