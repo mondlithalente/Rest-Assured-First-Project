@@ -2,11 +2,8 @@ name: Rest Assured Framework pipeline
 
 on:
   push:
-    branches: [main]
 
   pull_request:
-    branches: [main]
-
 
 jobs:
   test:
