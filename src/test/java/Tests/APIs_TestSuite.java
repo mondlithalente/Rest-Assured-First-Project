@@ -11,7 +11,7 @@ import static RequestBuilder.UserLoginRequest.getAdminToken;
 
 
 // This is the final part of the architecture where we now build and run our test (Like pressing send on Postman)
-public class NdosiAPITests {
+public class APIs_TestSuite {
 
     @Test
     public void testRegisterUserApi(){

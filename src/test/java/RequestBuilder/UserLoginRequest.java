@@ -56,7 +56,7 @@ public class UserLoginRequest {
 
     public static Response approveUser(String userId) {
 
-        String approvePath = APPROVE_USER_PATH.replace("{userId}",userId);
+        String approvePath = APPROVE_USER_PATH.replace("userId}",userId);
 
         Response response = RestAssured.given()
                 .log().all()
